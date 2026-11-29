@@ -135,6 +135,19 @@ object Seeder {
         TowerType.POISON to 0.7f, TowerType.ROCKET to 1.2f, TowerType.LIGHT to 0.8f, TowerType.SUN to 0.9f
     )
 
+    /**
+     * A deterministic geometry-first baseline. It spreads coverage along the path using the same
+     * rule-of-thumb weights on every run; Search uses it as one seed, but it is also reported
+     * separately so the optimizer's gain is visible.
+     */
+    fun coverageBaseline(geo: Geometry, endless: Boolean): Plan = greedy(
+        geo,
+        baseWeight,
+        maxBuilds = if (endless) geo.cells.size else 40,
+        marksFirst = true,
+        nukeAt = if (endless) 0.85f else 1f
+    )
+
     fun seeds(geo: Geometry, endless: Boolean): List<Plan> {
         val plans = ArrayList<Plan>()
         val maxBuilds = if (endless) geo.cells.size else 40

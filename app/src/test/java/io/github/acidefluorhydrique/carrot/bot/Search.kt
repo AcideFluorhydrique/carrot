@@ -23,15 +23,22 @@ class Search(
 
     var evaluations = 0
         private set
+    var restartCount = 0
+        private set
 
     /**
-     * 打一局，打分。無盡模式每一局的波次順序是隨機的，同一份打法要在 [ENDLESS_SEEDS] 每一個種子上都打一次，
-     * 取最差的那一局：找的是不靠運氣也撐得到的打法，而不是剛好合某一個種子的。
+     * Score a plan conservatively. Finite levels are judged by their worse result when the player
+     * can make a decision every 1 or 2 seconds. Endless plans are judged by their worst fixed wave
+     * order, as before.
      */
     fun evaluate(plan: Plan): Outcome {
         if (!target.endless) {
-            evaluations++
-            return Bot(plan).play(target)
+            return SEARCH_REACTIONS
+                .map { reaction ->
+                    evaluations++
+                    Bot(plan, reaction).play(target)
+                }
+                .minByOrNull { it.score }!!
         }
         return ENDLESS_SEEDS.map { seed ->
             evaluations++
@@ -40,21 +47,18 @@ class Search(
     }
 
     fun run(seeds: List<Plan>, deadline: Long): Pair<Plan, Outcome> {
-        var best = seeds.first()
-        var bestOutcome = evaluate(best)
-        for (seed in seeds.drop(1)) {
-            val outcome = evaluate(seed)
-            if (outcome.score > bestOutcome.score) {
-                best = seed
-                bestOutcome = outcome
-            }
-        }
+        require(seeds.isNotEmpty()) { "search needs at least one starting plan" }
+        val rankedSeeds = seeds.map { it to evaluate(it) }.sortedByDescending { it.second.score }
+        var best = rankedSeeds.first().first
+        var bestOutcome = rankedSeeds.first().second
+        val restartSeeds = rankedSeeds.take(minOf(8, rankedSeeds.size))
         log("best seed: ${describe(bestOutcome)}")
 
         var current = best
         var currentScore = bestOutcome.score
         val history = DoubleArray(if (target.endless) 30 else 200) { currentScore }
         var sinceImprovement = 0
+        var sinceRestart = 0
         var k = 0
         while (System.currentTimeMillis() < deadline) {
             val candidate = mutate(current)
@@ -68,11 +72,34 @@ class Search(
             history[slot] = currentScore
             k++
             sinceImprovement++
+            sinceRestart++
             if (score > bestOutcome.score) {
                 best = candidate
                 bestOutcome = outcome
                 sinceImprovement = 0
                 log("eval $evaluations: ${describe(outcome)}")
+            }
+            // Keep the late-acceptance walk from spending its whole budget in one local basin.
+            // Restart from another strong seed, then perturb it before resuming.
+            val restartAfter = if (target.endless) 1_000 else 1_500
+            if (sinceRestart >= restartAfter && System.currentTimeMillis() < deadline) {
+                val base = restartSeeds[(restartCount + 1) % restartSeeds.size].first
+                var restartPlan = base
+                repeat(4) { restartPlan = mutate(restartPlan) }
+                val restartOutcome = evaluate(restartPlan)
+                restartCount++
+                if (restartOutcome.score > bestOutcome.score) {
+                    best = restartPlan
+                    bestOutcome = restartOutcome
+                    sinceImprovement = 0
+                    log("restart $restartCount improved: ${describe(restartOutcome)}")
+                } else {
+                    log("restart $restartCount from seed ${(restartCount % restartSeeds.size) + 1}/${restartSeeds.size}")
+                }
+                current = restartPlan
+                currentScore = restartOutcome.score
+                history.fill(currentScore)
+                sinceRestart = 0
             }
             // 已經滿血過關，剩下只是在省錢；很久沒進步就收工，把時間留給別的關卡。
             // 過關但沒滿血的也一樣，只是多給一些時間找多一滴血
@@ -232,6 +259,9 @@ class Search(
     }
 
     companion object {
+        /** Realistic touch decision intervals used to rank finite-level plans. */
+        val SEARCH_REACTIONS = listOf(60, 120)
+
         /** 無盡模式用來評分的種子。固定下來，同一份打法每次的分數才一樣。 */
         val ENDLESS_SEEDS = listOf(1L, 2L, 3L)
 

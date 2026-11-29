@@ -141,8 +141,8 @@ jobs:
           {
             echo "# Bot report"
             echo
-            echo "| target | best result | same plan, reacting every 1 / 15 / 30 / 60 / 120 frames | towers | games simulated |"
-            echo "|---|---|---|---|---|"
+            echo "| target | coverage baseline @ 2s | searched plan @ 2s | searched plan, 1 / 15 / 30 / 60 / 120 frames | towers | games simulated |"
+            echo "|---|---|---|---|---|---|"
             ls bot/*.row.md | sort -V | xargs cat
             echo
             for f in $(ls bot/*.md | grep -v '\.row\.md$' | sort -V); do cat "$f"; done
