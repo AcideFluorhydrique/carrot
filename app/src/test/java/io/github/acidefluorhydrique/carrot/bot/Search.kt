@@ -59,6 +59,7 @@ class Search(
         val history = DoubleArray(if (target.endless) 30 else 200) { currentScore }
         var sinceImprovement = 0
         var sinceRestart = 0
+        var seedRestarts = 0
         var k = 0
         while (System.currentTimeMillis() < deadline) {
             val candidate = mutate(current)
@@ -77,15 +78,26 @@ class Search(
                 best = candidate
                 bestOutcome = outcome
                 sinceImprovement = 0
+                sinceRestart = 0
                 log("eval $evaluations: ${describe(outcome)}")
             }
-            // Keep the late-acceptance walk from spending its whole budget in one local basin.
-            // Restart from another strong seed, then perturb it before resuming.
-            val restartAfter = if (target.endless) 1_000 else 1_500
-            if (sinceRestart >= restartAfter && System.currentTimeMillis() < deadline) {
-                val base = restartSeeds[(restartCount + 1) % restartSeeds.size].first
+            // 已經滿血過關，剩下只是在省錢；很久沒進步就收工，把時間留給別的關卡。
+            // 過關但沒滿血的也一樣，只是多給一些時間找多一滴血。
+            // 放在重啟前面：到了收工步數就停，不再為了重啟多打一局。
+            if (bestOutcome.won && bestOutcome.carrotHp >= bestOutcome.maxCarrotHp && sinceImprovement > 4000) break
+            if (bestOutcome.won && sinceImprovement > 30000) break
+            // 只有最佳分數很久沒再往上才重啟。固定每 1500 步就重開，會把還在變好的搜尋拉回初始起點。
+            // 像困難 5-4，起點都在前幾波輸，爬到第一個贏面要上一萬次評估，半路重開等於白爬。
+            val stallLimit = if (target.endless) 1_000 else 1_500
+            if (sinceRestart >= stallLimit && System.currentTimeMillis() < deadline) {
+                // 沒過關時一半從目前最佳改一兩步再走，一半換下一個起點並多攪一點。
+                // 過關之後要找的是多一滴血或少花一點，都在這份計畫附近，不再退回初始起點。
+                val fromBest = bestOutcome.won || restartCount % 2 == 0
+                val seedIndex = seedRestarts % restartSeeds.size
+                val base = if (fromBest) best else restartSeeds[seedIndex].first
+                if (!fromBest) seedRestarts++
                 var restartPlan = base
-                repeat(4) { restartPlan = mutate(restartPlan) }
+                repeat(if (fromBest) 1 else 4) { restartPlan = mutate(restartPlan) }
                 val restartOutcome = evaluate(restartPlan)
                 restartCount++
                 if (restartOutcome.score > bestOutcome.score) {
@@ -94,17 +106,14 @@ class Search(
                     sinceImprovement = 0
                     log("restart $restartCount improved: ${describe(restartOutcome)}")
                 } else {
-                    log("restart $restartCount from seed ${(restartCount % restartSeeds.size) + 1}/${restartSeeds.size}")
+                    val origin = if (fromBest) "best" else "seed ${seedIndex + 1}/${restartSeeds.size}"
+                    log("restart $restartCount from $origin")
                 }
                 current = restartPlan
                 currentScore = restartOutcome.score
                 history.fill(currentScore)
                 sinceRestart = 0
             }
-            // 已經滿血過關，剩下只是在省錢；很久沒進步就收工，把時間留給別的關卡。
-            // 過關但沒滿血的也一樣，只是多給一些時間找多一滴血
-            if (bestOutcome.won && bestOutcome.carrotHp >= bestOutcome.maxCarrotHp && sinceImprovement > 4000) break
-            if (bestOutcome.won && sinceImprovement > 30000) break
         }
         return best to bestOutcome
     }
