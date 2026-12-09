@@ -80,6 +80,9 @@ class Enemy(
     val isSlowed: Boolean get() = slowTimer > 0 || chillTimer > 0
     val isFrozen: Boolean get() = frozenTimer > 0
     val isPoisoned: Boolean get() = poisonTimer > 0
+
+    /** 目前身上的每跳毒傷。沒在跳就是 0。毒塔用它判斷這發能不能把毒加深。 */
+    val poisonPerTick: Int get() = if (poisonTimer > 0) poisonDamage else 0
     val hpRatio: Float get() = if (maxHp <= 0) 0f else (hp.toFloat() / maxHp).coerceIn(0f, 1f)
     val radius: Float get() = gameMap.cellSize * 0.3f * kind.sizeScale
     val isAlive: Boolean get() = !isDead && !hasReachedEnd

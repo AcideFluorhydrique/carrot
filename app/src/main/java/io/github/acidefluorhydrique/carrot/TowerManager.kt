@@ -334,16 +334,26 @@ class TowerManager(private val gameMap: GameMap) {
     private fun pickTarget(tower: Tower, alive: List<Enemy>): Enemy? {
         var best: Enemy? = null
         var bestScore = Float.NEGATIVE_INFINITY
+        var bestTier = -1
+        val spreading = tower.type == TowerType.POISON
         for (enemy in alive) {
             if (!enemy.isAlive) continue
             val d = distance(tower.centerX, tower.centerY, enemy.x, enemy.y)
             if (d > tower.range) continue
+            // 毒不疊加。先挑「這發能把每跳加深」的人，同一層裡才用玩家選的目標模式。
+            // 2：有護甲而且毒比這座塔淺。1：沒護甲但毒仍較淺。0：已經不比這座塔淺，退回續時間。
+            val tier = if (!spreading) 0 else when {
+                enemy.poisonPerTick >= tower.poisonDamage -> 0
+                enemy.kind.armor > 0 -> 2
+                else -> 1
+            }
             val score = when (tower.targetMode) {
                 TargetMode.FIRST -> enemy.distanceTravelled
                 TargetMode.STRONGEST -> enemy.hp.toFloat()
                 TargetMode.CLOSEST -> -d
             }
-            if (score > bestScore) {
+            if (tier > bestTier || (tier == bestTier && score > bestScore)) {
+                bestTier = tier
                 bestScore = score
                 best = enemy
             }
