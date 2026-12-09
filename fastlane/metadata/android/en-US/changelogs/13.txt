@@ -1,0 +1,4 @@
+Poison towers explain themselves, and spread their shots.
+
+* The panel shows damage per second, how long the poison lasts, and that it ignores armour.
+* Shots spread onto an armoured enemy whose poison they can deepen, then onto anyone else. First, strongest, and nearest still choose within that group.
