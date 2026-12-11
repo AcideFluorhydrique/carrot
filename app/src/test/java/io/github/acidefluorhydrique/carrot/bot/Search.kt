@@ -75,10 +75,13 @@ class Search(
             sinceImprovement++
             sinceRestart++
             if (score > bestOutcome.score) {
+                val progress = countsAsProgress(bestOutcome, outcome)
                 best = candidate
                 bestOutcome = outcome
-                sinceImprovement = 0
-                sinceRestart = 0
+                if (progress) {
+                    sinceImprovement = 0
+                    sinceRestart = 0
+                }
                 log("eval $evaluations: ${describe(outcome)}")
             }
             // 已經滿血過關，剩下只是在省錢；很久沒進步就收工，把時間留給別的關卡。
@@ -91,19 +94,22 @@ class Search(
             val stallLimit = if (target.endless) 1_000 else 1_500
             if (sinceRestart >= stallLimit && System.currentTimeMillis() < deadline) {
                 // 沒過關時一半從目前最佳改一兩步再走，一半換下一個起點並多攪一點。
-                // 過關之後要找的是多一滴血或少花一點，都在這份計畫附近，不再退回初始起點。
+                // 過關但還沒滿血時，要跳出現在這個血量，所以從最佳改 3–6 步，不再退回初始起點。
                 val fromBest = bestOutcome.won || restartCount % 2 == 0
                 val seedIndex = seedRestarts % restartSeeds.size
                 val base = if (fromBest) best else restartSeeds[seedIndex].first
                 if (!fromBest) seedRestarts++
+                val partialWin = bestOutcome.won && bestOutcome.carrotHp < bestOutcome.maxCarrotHp
                 var restartPlan = base
-                repeat(if (fromBest) 1 else 4) { restartPlan = mutate(restartPlan) }
+                if (fromBest && partialWin) restartPlan = mutate(base, 3 + rng.nextInt(4))
+                else repeat(if (fromBest) 1 else 4) { restartPlan = mutate(restartPlan) }
                 val restartOutcome = evaluate(restartPlan)
                 restartCount++
                 if (restartOutcome.score > bestOutcome.score) {
+                    val progress = countsAsProgress(bestOutcome, restartOutcome)
                     best = restartPlan
                     bestOutcome = restartOutcome
-                    sinceImprovement = 0
+                    if (progress) sinceImprovement = 0
                     log("restart $restartCount improved: ${describe(restartOutcome)}")
                 } else {
                     val origin = if (fromBest) "best" else "seed ${seedIndex + 1}/${restartSeeds.size}"
@@ -118,6 +124,17 @@ class Search(
         return best to bestOutcome
     }
 
+    /**
+     * 還沒過關時，少漏一滴也算進步。過關但還沒滿血時，只有多一滴血才算；
+     * 少花的錢仍會留下，但停滯計數不歸零，重啟才會在這個血量上卡住時發生。
+     * 滿血之後剩下的目標就是省錢，少花一點又算進步。
+     */
+    private fun countsAsProgress(previous: Outcome, next: Outcome): Boolean {
+        if (!next.won || !previous.won) return true
+        if (next.carrotHp > previous.carrotHp) return true
+        return previous.carrotHp >= previous.maxCarrotHp
+    }
+
     fun describe(o: Outcome): String =
         if (o.won) "WIN carrot ${o.carrotHp}/${o.maxCarrotHp} invested ${o.invested}"
         else if (o.endless) "lost at wave ${o.wave} (kills ${o.kills}, boss ${"%.0f".format(o.bossDamage * 100)}%, nukes ${o.nukes}, freezes ${o.freezes})"
@@ -125,13 +142,13 @@ class Search(
 
     // ---- 突變 ----
 
-    fun mutate(plan: Plan): Plan {
+    fun mutate(plan: Plan, edits: Int = 1 + rng.nextInt(3)): Plan {
         val steps = ArrayList(plan.steps)
         var call = plan.call
         var nukeAt = plan.nukeAt
         var freezeAt = plan.freezeAt
         var salvage = plan.salvage
-        repeat(1 + rng.nextInt(3)) {
+        repeat(edits) {
             // 固定陣型：只能調順序、升級、瞄準與兩條臨場規則，不能換塔、搬塔、加塔、拆塔
             val op = ops.random(rng)
             when (op) {
