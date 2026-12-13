@@ -1,0 +1,3 @@
+The screen can flip the other way around.
+
+* With auto-rotate on, the game follows landscape and reverse landscape, so the charging cable can sit on either side. With it off, nothing changes.
