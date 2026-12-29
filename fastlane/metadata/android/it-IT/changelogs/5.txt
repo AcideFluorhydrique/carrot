@@ -1,0 +1,5 @@
+Modalità difficile, modalità infinita e rendering molto più fluido.
+
+* Modalità difficile: ogni ondata di un livello diventa più forte e numerosa della precedente. Attivala dalla schermata del capitolo o del livello; le stelle vengono conteggiate separatamente.
+* Modalità infinita: si sblocca dopo il livello 4-3. Le ondate non finiscono mai e il punteggio dipende da quanto riesci a resistere. In caso di emergenza, una bomba nucleare elimina tutti i nemici dallo schermo; il suo prezzo raddoppia a ogni utilizzo.
+* Ora il gioco usa la GPU per disegnare. Prima ogni fotogramma veniva elaborato dalla CPU, causando scatti anche sui telefoni più veloci.

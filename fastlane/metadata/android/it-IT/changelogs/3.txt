@@ -1,0 +1,5 @@
+Risolto un blocco durante il cambio della lingua dell'interfaccia.
+
+Il cambio di lingua ricreava tutta l'Activity. Il gioco veniva salvato due volte, il motore audio veniva arrestato e ricreato e il thread di rendering doveva terminare: tutto sul thread principale. Inoltre, Android forza la scrittura delle preferenze su disco prima di poter mettere in pausa l'Activity. Sui dispositivi con memoria più lenta, l'app poteva bloccarsi per alcuni secondi, a volte abbastanza da mostrare la finestra «L'app non risponde».
+
+Ora la lingua cambia senza ricreare l'Activity, quindi il passaggio è immediato.

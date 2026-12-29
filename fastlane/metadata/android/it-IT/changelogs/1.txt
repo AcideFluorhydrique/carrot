@@ -1,0 +1,5 @@
+Prima versione.
+
+Un piccolo tower defense a corsia: quattro livelli, tre torri (Freccia, Bomba e Ghiaccio), ciascuna potenziabile tre volte, e una carota da difendere alla fine del percorso.
+
+Niente pubblicità, tracker, permessi o accesso alla rete.

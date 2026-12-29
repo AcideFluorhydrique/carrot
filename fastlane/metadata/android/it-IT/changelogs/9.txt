@@ -1,0 +1,5 @@
+La modalità infinita cambia a ogni partita.
+
+* Dopo le prime dieci ondate, ogni gruppo di dieci arriva in un ordine nuovo e con una scorta di boss diversa: nessuna strategia di costruzione funziona sempre.
+* L'inizio è più impegnativo: meno oro iniziale e nemici iniziali più forti, mentre le ondate successive crescono un po' più lentamente.
+* Nuova bomba congelante: blocca tutti i nemici per 4 secondi, poi li fa camminare a metà velocità per altri 6. Anche i boss vengono colpiti. Il prezzo raddoppia a ogni utilizzo.
