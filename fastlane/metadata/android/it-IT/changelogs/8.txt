@@ -1,0 +1,4 @@
+I boss che riescono a passare infliggono meno danni quanto più sono feriti.
+
+* Prima, un boss che raggiungeva la carota toglieva 5 HP anche se era quasi sconfitto. Ora il danno è proporzionale alla salute rimanente, arrotondato per eccesso: 5 se è illeso, 3 a metà salute e 1 quando gli resta un quinto della salute.
+* Ora conta ogni colpo inflitto a un boss che non riesci a sconfiggere. Gli altri nemici continuano a infliggere lo stesso danno di prima.

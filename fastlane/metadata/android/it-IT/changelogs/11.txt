@@ -1,0 +1,4 @@
+Inizi più equi e boss finale meno spietato nella modalità difficile.
+
+* Prima di premere Avvia, le torri ora non sparano. In precedenza potevano distruggere ostacoli gratis e accumulare oro prima della prima ondata.
+* Modalità difficile 5-4: i due boss dell'ondata finale hanno il 40% di salute in meno. Prima, nemmeno le difese al massimo riuscivano a sconfiggerne uno.

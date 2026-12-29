@@ -1,0 +1,5 @@
+Seleziona più ostacoli contemporaneamente.
+
+Prima era possibile selezionare un solo ostacolo alla volta. Dopo l'ondata, le torri vicine agli altri ostacoli restavano inattive, a meno di cambiare continuamente la selezione a mano.
+
+Ora puoi toccare tutti gli ostacoli che vuoi. Un piccolo indicatore mostra il numero di ciascuna selezione. Le torri continuano a dare la precedenza ai nemici; quando non ne hanno a portata, attaccano il primo ostacolo selezionato che possono raggiungere. Tocca di nuovo un ostacolo selezionato per deselezionarlo: i numeri successivi si aggiornano.

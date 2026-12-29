@@ -1,0 +1,5 @@
+Torri e nemici più nitidi, prestazioni migliori sui telefoni meno potenti.
+
+* Torri, nemici e ostacoli vengono di nuovo disegnati completamente opachi. Un problema li rendeva sbiaditi.
+* Nuova impostazione: Impostazioni → Numeri dei danni disattiva i numeri dei danni fluttuanti.
+* La mappa, le etichette e i pulsanti richiedono meno lavoro a ogni fotogramma, così le ondate avanzate della modalità infinita sono più fluide sui telefoni meno potenti.

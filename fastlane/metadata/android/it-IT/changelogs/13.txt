@@ -1,0 +1,4 @@
+Le torri avvelenanti spiegano i propri effetti e distribuiscono meglio i colpi.
+
+* Il pannello mostra i danni al secondo, la durata del veleno e il fatto che ignora l'armatura.
+* I colpi vengono assegnati prima a un nemico corazzato il cui veleno possono potenziare, poi agli altri. Le priorità primo, più forte e più vicino continuano a determinare la scelta all'interno di ciascun gruppo.

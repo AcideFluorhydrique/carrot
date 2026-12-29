@@ -1,0 +1,3 @@
+Ora lo schermo può ruotare anche dall'altro lato.
+
+* Con la rotazione automatica attiva, il gioco segue sia l'orientamento orizzontale sia quello orizzontale inverso, così puoi tenere il cavo di ricarica da entrambi i lati. Se la disattivi, non cambia nulla.

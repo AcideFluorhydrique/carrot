@@ -1,0 +1,39 @@
+Creature affamate avanzano lungo il sentiero del giardino e c'è una sola carota rimasta. Costruisci torri, potenziale e difendi la linea.
+
+The Last Carrot è un piccolo gioco tower defense a corsia, completo e autonomo. Non richiede alcun permesso e non contiene pubblicità, tracker, analisi né accesso alla rete. Tutto ciò di cui ha bisogno è già nell'app.
+
+<b>Otto torri</b>
+* Freccia: infligge rapidamente danni a un singolo bersaglio
+* Ghiaccio: rallenta molto un bersaglio alla volta
+* Bomba: infligge danni ad area ai gruppi ravvicinati
+* Luna: rallenta leggermente un'ampia area, colpendo interi gruppi
+* Veleno: infligge danni nel tempo e ignora completamente l'armatura
+* Razzo: vola in linea retta e trapassa tutto ciò che incontra
+* Tesla: fulmini a catena che saltano da un nemico vicino all'altro
+* Sole: infligge danni a impulsi in un anello tutt'intorno
+
+Ogni torre può essere potenziata tre volte e rivenduta recuperando il 65% di quanto speso. Puoi anche scegliere quale nemico prendere di mira: il primo lungo il percorso, il più forte o il più vicino.
+
+<b>Cinque tipi di nemici</b>
+Ladri comuni, velocisti fragili, enormi sciami, corazzati resistenti ai danni diretti e sovrani del giardino che mordono una bella fetta della tua carota se riescono a passare.
+
+<b>Venti livelli in cinque capitoli</b>
+Orto, Campi Dorati, Bosco Notturno, Pianure Gelate e Cratere di Brace: ogni capitolo ha una propria palette, mappe diverse e un nuovo problema da risolvere. Scegli un capitolo e segui un sentiero tortuoso di livelli; per quelli già completati vedrai la valutazione in stelle.
+
+Le torri si sbloccano man mano, non tutte insieme: ognuna arriva poco prima del nemico che può contrastare. Il ghiaccio precede i velocisti, le bombe gli sciami, il veleno i nemici corazzati e i fulmini a catena le grandi ondate. Ogni livello assegna da una a tre stelle in base a quanta carota ti rimane.
+
+<b>Modalità difficile e infinita</b>
+Dopo aver imparato i livelli, passa alla modalità difficile: le mappe restano uguali, ma ogni ondata diventa più forte e numerosa della precedente; le stelle vengono conteggiate separatamente. Completa il livello 4-3 per sbloccare la modalità infinita: le ondate non finiscono mai, cambiano ordine a ogni partita e il punteggio dipende da quanto riesci a resistere. Quando le cose si mettono male, una bomba nucleare elimina tutti i nemici dallo schermo e una bomba congelante li blocca per qualche secondo. Il prezzo di ciascuna raddoppia a ogni utilizzo.
+
+<b>Ostacoli distruttibili</b>
+Rocce, alberi, funghi, blocchi di ghiaccio e casse si trovano sulla mappa. Tocca gli ostacoli per selezionarne quanti ne vuoi: le tue torri li distruggeranno uno alla volta, nell'ordine selezionato, quando non ci sono nemici a portata, così liberare il passaggio non farà mai perdere nemici. Distruggerli dà oro e libera la casella per costruire. Le casse richiedono più tempo, ma danno più oro. Sole, Luna e Razzo danneggiano gli ostacoli anche senza essere selezionati.
+
+<b>Include anche</b>
+* Controllo della velocità: gioca a 1x, 2x o 3x
+* Avvia le ondate in anticipo per ottenere oro bonus
+* Trascina per posizionare una torre e vederne la gittata prima di costruirla
+* Salvataggio automatico: puoi chiudere il gioco durante un'ondata e riprendere più tardi
+* Interfaccia disponibile in italiano, inglese, cinese tradizionale e cinese semplificato; la lingua si cambia nel gioco
+
+<b>Software libero, in ogni sua parte</b>
+Distribuito secondo la GNU General Public License versione 3.0 o successiva. L'app non contiene risorse proprietarie, perché di fatto non ha file di risorse: la grafica è disegnata con forme vettoriali ed emoji di sistema, mentre gli effetti sonori e la musica di sottofondo vengono sintetizzati dall'app al primo avvio. Non viene scaricato né preso in prestito nulla.

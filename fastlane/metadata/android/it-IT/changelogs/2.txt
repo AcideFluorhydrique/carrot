@@ -1,0 +1,10 @@
+Una riscrittura quasi completa.
+
+* Cinque nuove torri: Luna, Veleno, Razzo, Tesla e Sole, per un totale di otto
+* Cinque tipi di nemici, tra cui unità corazzate e boss
+* 5 capitoli da 4 livelli su una mappa a sentieri, ciascuno con una palette propria
+* Le torri si sbloccano poco prima del nemico che possono contrastare
+* Ostacoli distruttibili che danno oro e liberano una casella per costruire
+* Vendi le torri, scegli i bersagli, controlla la velocità e avvia le ondate in anticipo
+* Suoni e musica sintetizzati sul dispositivo
+* Italiano, inglese, cinese tradizionale e cinese semplificato

@@ -1,0 +1,4 @@
+Suoni più tranquilli durante gli scontri più intensi.
+
+* Le ondate avanzate non producono più un ronzio continuo: i suoni di combattimento condividono un numero limitato di voci, le esplosioni si sovrappongono meno e ogni suono varia leggermente di tonalità.
+* I suoni di costruzione, potenziamento, ondata e carota si sentono sempre, anche nel pieno dello scontro.
